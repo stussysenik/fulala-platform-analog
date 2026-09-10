@@ -7,6 +7,11 @@
   "engines": {
     "node": ">=22"
   },
+  "pnpm": {
+    "overrides": {
+      "typescript": "5.8.3"
+    }
+  },
   "scripts": {
     "dev": "turbo run dev",
     "dev:api": "turbo run dev --filter=@fulala/api",

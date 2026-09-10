@@ -4,6 +4,9 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+overrides:
+  typescript: 5.8.3
+
 importers:
 
   .:
@@ -71,7 +74,7 @@ importers:
         version: 10.4.9(esbuild@0.19.12)
       '@nestjs/schematics':
         specifier: ^10.2.0
-        version: 10.2.3(chokidar@3.6.0)(typescript@5.9.3)
+        version: 10.2.3(chokidar@3.6.0)(typescript@5.8.3)
       '@types/express':
         specifier: ^4.17.21
         version: 4.17.25
@@ -85,8 +88,8 @@ importers:
         specifier: ^4.19.0
         version: 4.23.13
       typescript:
-        specifier: ^5.7.0
-        version: 5.9.3
+        specifier: 5.8.3
+        version: 5.8.3
 
   apps/web:
     dependencies:
@@ -120,6 +123,9 @@ importers:
       '@angular/platform-server':
         specifier: ^19.0.0
         version: 19.2.25(@angular/common@19.2.25(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/compiler@19.2.25)(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(@angular/platform-browser@19.2.25(@angular/animations@19.2.25(@angular/common@19.2.25(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1)))(@angular/common@19.2.25(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1)))(rxjs@7.8.2)
+      '@angular/router':
+        specifier: ^19.0.0
+        version: 19.2.25(@angular/common@19.2.25(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(@angular/platform-browser@19.2.25(@angular/animations@19.2.25(@angular/common@19.2.25(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1)))(@angular/common@19.2.25(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1)))(rxjs@7.8.2)
       '@angular/ssr':
         specifier: ^19.0.0
         version: 19.2.27(r7mvva2nrs6ijy3mukyjwmodb4)
@@ -147,22 +153,28 @@ importers:
     devDependencies:
       '@analogjs/platform':
         specifier: ^1.10.0
-        version: 1.22.5(6zwzvqwraq3mg3a5n7urli6pne)
+        version: 1.22.5(lt2wvr3vtdrsj4fhzaimyacp6i)
       '@angular-devkit/build-angular':
         specifier: ^19.0.0
-        version: 19.2.27(@angular/compiler-cli@19.2.25(@angular/compiler@19.2.25)(typescript@5.9.3))(@angular/compiler@19.2.25)(@angular/platform-server@19.2.25(@angular/common@19.2.25(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/compiler@19.2.25)(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(@angular/platform-browser@19.2.25(@angular/animations@19.2.25(@angular/common@19.2.25(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1)))(@angular/common@19.2.25(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1)))(rxjs@7.8.2))(@angular/ssr@19.2.27(r7mvva2nrs6ijy3mukyjwmodb4))(@types/node@22.20.2)(chokidar@4.0.3)(jiti@2.7.0)(tsx@4.23.13)(typescript@5.9.3)(vite@6.4.3(@types/node@22.20.2)(jiti@2.7.0)(less@4.2.2)(sass@1.85.0)(terser@5.39.0)(tsx@4.23.13))
+        version: 19.2.27(@angular/compiler-cli@19.2.25(@angular/compiler@19.2.25)(typescript@5.8.3))(@angular/compiler@19.2.25)(@angular/platform-server@19.2.25(@angular/common@19.2.25(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/compiler@19.2.25)(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(@angular/platform-browser@19.2.25(@angular/animations@19.2.25(@angular/common@19.2.25(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1)))(@angular/common@19.2.25(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1)))(rxjs@7.8.2))(@angular/ssr@19.2.27(r7mvva2nrs6ijy3mukyjwmodb4))(@types/node@22.20.2)(chokidar@4.0.3)(jiti@2.7.0)(tsx@4.23.13)(typescript@5.8.3)(vite@6.4.3(@types/node@22.20.2)(jiti@2.7.0)(less@4.2.2)(sass@1.85.0)(terser@5.39.0)(tsx@4.23.13))
       '@angular/cli':
         specifier: ^19.0.0
         version: 19.2.27(@types/node@22.20.2)(chokidar@4.0.3)
       '@angular/compiler-cli':
         specifier: ^19.0.0
-        version: 19.2.25(@angular/compiler@19.2.25)(typescript@5.9.3)
+        version: 19.2.25(@angular/compiler@19.2.25)(typescript@5.8.3)
+      '@types/node':
+        specifier: ^22.0.0
+        version: 22.20.2
+      '@unocss/vite':
+        specifier: ^0.65.0
+        version: 0.65.4(rollup@4.63.1)(vite@6.4.3(@types/node@22.20.2)(jiti@2.7.0)(less@4.2.2)(sass@1.85.0)(terser@5.39.0)(tsx@4.23.13))(vue@3.5.42(typescript@5.8.3))
       typescript:
-        specifier: ^5.7.0
-        version: 5.9.3
+        specifier: 5.8.3
+        version: 5.8.3
       unocss:
         specifier: ^0.65.0
-        version: 0.65.4(postcss@8.5.12)(rollup@4.63.1)(vite@6.4.3(@types/node@22.20.2)(jiti@2.7.0)(less@4.2.2)(sass@1.85.0)(terser@5.39.0)(tsx@4.23.13))(vue@3.5.42(typescript@5.9.3))
+        version: 0.65.4(postcss@8.5.12)(rollup@4.63.1)(vite@6.4.3(@types/node@22.20.2)(jiti@2.7.0)(less@4.2.2)(sass@1.85.0)(terser@5.39.0)(tsx@4.23.13))(vue@3.5.42(typescript@5.8.3))
       vite:
         specifier: ^6.0.0
         version: 6.4.3(@types/node@22.20.2)(jiti@2.7.0)(less@4.2.2)(sass@1.85.0)(terser@5.39.0)(tsx@4.23.13)
@@ -174,7 +186,7 @@ importers:
         version: 1.82.0
       unocss:
         specifier: ^0.65.0
-        version: 0.65.4(postcss@8.5.28)(rollup@4.63.1)(vite@6.4.3(@types/node@22.20.2)(jiti@2.7.0)(less@4.2.2)(sass@1.85.0)(terser@5.51.2)(tsx@4.23.13))(vue@3.5.42(typescript@5.9.3))
+        version: 0.65.4(postcss@8.5.28)(rollup@4.63.1)(vite@6.4.3(@types/node@22.20.2)(jiti@2.7.0)(less@4.2.2)(sass@1.85.0)(terser@5.51.2)(tsx@4.23.13))
 
   packages/domain:
     dependencies:
@@ -186,8 +198,8 @@ importers:
         version: 5.32.6
     devDependencies:
       typescript:
-        specifier: ^5.7.0
-        version: 5.9.3
+        specifier: 5.8.3
+        version: 5.8.3
       vitest:
         specifier: ^2.1.0
         version: 2.1.9(@types/node@22.20.2)(less@4.2.2)(sass@1.85.0)(terser@5.51.2)
@@ -298,7 +310,7 @@ packages:
       ng-packagr: ^19.0.0 || ^19.2.0-next.0
       protractor: ^7.0.0
       tailwindcss: ^2.0.0 || ^3.0.0 || ^4.0.0
-      typescript: '>=5.5 <5.9'
+      typescript: 5.8.3
     peerDependenciesMeta:
       '@angular/localize':
         optional: true
@@ -385,7 +397,7 @@ packages:
       ng-packagr: ^19.0.0 || ^19.2.0-next.0
       postcss: ^8.4.0
       tailwindcss: ^2.0.0 || ^3.0.0 || ^4.0.0
-      typescript: '>=5.5 <5.9'
+      typescript: 5.8.3
     peerDependenciesMeta:
       '@angular/localize':
         optional: true
@@ -424,7 +436,7 @@ packages:
     hasBin: true
     peerDependencies:
       '@angular/compiler': 19.2.25
-      typescript: '>=5.5 <5.9'
+      typescript: 5.8.3
 
   '@angular/compiler@19.2.25':
     resolution: {integrity: sha512-GGEeTTd/DV71E07K0u5753bxXozc6Z7iWaCZJDW7xiA7hdHCwrYBMz1PVUJAtXcxf4wTdiXQR48kw8/YHYnDAw==}
@@ -2487,7 +2499,7 @@ packages:
   '@nestjs/schematics@10.2.3':
     resolution: {integrity: sha512-4e8gxaCk7DhBxVUly2PjYL4xC2ifDFexCqq1/u4TtivLGXotVk0wHdYuPYe1tHTHuR1lsOkRbfOCpkdTnigLVg==}
     peerDependencies:
-      typescript: '>=4.8.2'
+      typescript: 5.8.3
 
   '@nestjs/websockets@10.4.22':
     resolution: {integrity: sha512-OLd4i0Faq7vgdtB5vVUrJ54hWEtcXy9poJ6n7kbbh/5ms+KffUl+wwGsbe7uSXLrkoyI8xXU6fZPkFArI+XiRg==}
@@ -2506,7 +2518,7 @@ packages:
     engines: {node: ^18.19.1 || ^20.11.1 || >=22.0.0, npm: ^6.11.0 || ^7.5.6 || >=8.0.0, yarn: '>= 1.13.0'}
     peerDependencies:
       '@angular/compiler-cli': ^19.0.0 || ^19.2.0-next.0
-      typescript: '>=5.5 <5.9'
+      typescript: 5.8.3
       webpack: ^5.54.0
 
   '@nodelib/fs.scandir@2.1.5':
@@ -4088,7 +4100,7 @@ packages:
     resolution: {integrity: sha512-kcZ6+W5QzcJ3P1Mt+83OUv/oHFqZHIx8DuxG6eZ5RGMERoLqp4BuGjhHLYGK+Kf5XVkQvqBSmAy/nGWN3qDgEA==}
     engines: {node: '>=14'}
     peerDependencies:
-      typescript: '>=4.9.5'
+      typescript: 5.8.3
     peerDependenciesMeta:
       typescript:
         optional: true
@@ -4097,7 +4109,7 @@ packages:
     resolution: {integrity: sha512-gtTZxTDau1wL7Y7zifc2dd8jHSK/k6BTx/2Xp/BpdlAdnlYWFVt7qhJqgwi7637yRwRQ3qL4ZidbB4I8tA5VOg==}
     engines: {node: '>=14'}
     peerDependencies:
-      typescript: '>=4.9.5'
+      typescript: 5.8.3
     peerDependenciesMeta:
       typescript:
         optional: true
@@ -4723,7 +4735,7 @@ packages:
     resolution: {integrity: sha512-Uochze2R8peoN1XqlSi/rGUkDQpRogtLFocP9+PGu68zk1BDAKXfdeCdyVZpgTk8V8WFVQXdEz426VKjXLO1Gg==}
     engines: {node: '>=12.13.0', yarn: '>=1.0.0'}
     peerDependencies:
-      typescript: '>3.6.0'
+      typescript: 5.8.3
       webpack: ^5.11.0
 
   forwarded@0.2.0:
@@ -6797,13 +6809,8 @@ packages:
   typedarray@0.0.6:
     resolution: {integrity: sha512-/aCDEGatGvZ2BIk+HmLf4ifCJFwvKFNb9/JeZPMulfgFracn9QFcAf5GO8B/mweUjSoblS5In0cWhqpfs/5PQA==}
 
-  typescript@5.7.2:
-    resolution: {integrity: sha512-i5t66RHxDvVN40HfDd1PsEThGNnlMCMT3jMUuoh9/0TaqWevNontacunWyN02LA9/fIbEWlcHZcgTKb9QoaLfg==}
-    engines: {node: '>=14.17'}
-    hasBin: true
-
-  typescript@5.9.3:
-    resolution: {integrity: sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw==}
+  typescript@5.8.3:
+    resolution: {integrity: sha512-p1diW6TqL9L07nNxvRMM7hMMw4c5XOo/1ibL4aAIGmSAt9slTE1Xgw5KWuof2uTOvCg9BY7ZRi+GaF+7sfgPeQ==}
     engines: {node: '>=14.17'}
     hasBin: true
 
@@ -7215,7 +7222,7 @@ packages:
   vue@3.5.42:
     resolution: {integrity: sha512-4RyHQTbQvOPs3MfvUO1Sg0YRrKNnA0mAVtvpd12Tg1fKDN7OHBUl1IqSn8zGJjK9nI3NkNp8cgTpVrSZC5TTcA==}
     peerDependencies:
-      typescript: '*'
+      typescript: 5.8.3
     peerDependenciesMeta:
       typescript:
         optional: true
@@ -7472,14 +7479,14 @@ snapshots:
       rxjs: 7.8.2
       tslib: 2.8.1
 
-  '@analogjs/platform@1.22.5(6zwzvqwraq3mg3a5n7urli6pne)':
+  '@analogjs/platform@1.22.5(lt2wvr3vtdrsj4fhzaimyacp6i)':
     dependencies:
-      '@analogjs/vite-plugin-angular': 1.22.5(ks2oqpfj2wqnkdymhrujmmbvni)
-      '@analogjs/vite-plugin-nitro': 1.22.5(@parcel/watcher@2.6.0)(drizzle-orm@0.38.4(postgres@3.4.9))(encoding@0.1.13)(vite@6.4.3(@types/node@22.20.2)(jiti@2.7.0)(less@4.2.2)(sass@1.85.0)(terser@5.39.0)(tsx@4.23.13))(webpack@5.105.0(esbuild@0.28.2)(postcss@8.5.12))
+      '@analogjs/vite-plugin-angular': 1.22.5(4r4byhhpvsckl5aoiiremgotg4)
+      '@analogjs/vite-plugin-nitro': 1.22.5(@parcel/watcher@2.6.0)(drizzle-orm@0.38.4(postgres@3.4.9))(encoding@0.1.13)(vite@6.4.3(@types/node@22.20.2)(jiti@2.7.0)(less@4.2.2)(sass@1.85.0)(terser@5.39.0)(tsx@4.23.13))(webpack@5.105.0(esbuild@0.25.12)(postcss@8.5.12))
       marked: 15.0.12
       marked-gfm-heading-id: 4.1.4(marked@15.0.12)
       marked-mangle: 1.1.13(marked@15.0.12)
-      nitropack: 2.13.4(@parcel/watcher@2.6.0)(drizzle-orm@0.38.4(postgres@3.4.9))(encoding@0.1.13)(vite@6.4.3(@types/node@22.20.2)(jiti@2.7.0)(less@4.2.2)(sass@1.85.0)(terser@5.39.0)(tsx@4.23.13))(webpack@5.105.0(esbuild@0.28.2)(postcss@8.5.12))
+      nitropack: 2.13.4(@parcel/watcher@2.6.0)(drizzle-orm@0.38.4(postgres@3.4.9))(encoding@0.1.13)(vite@6.4.3(@types/node@22.20.2)(jiti@2.7.0)(less@4.2.2)(sass@1.85.0)(terser@5.39.0)(tsx@4.23.13))(webpack@5.105.0(esbuild@0.25.12)(postcss@8.5.12))
       vite: 6.4.3(@types/node@22.20.2)(jiti@2.7.0)(less@4.2.2)(sass@1.85.0)(terser@5.39.0)(tsx@4.23.13)
       vitefu: 1.1.3(vite@6.4.3(@types/node@22.20.2)(jiti@2.7.0)(less@4.2.2)(sass@1.85.0)(terser@5.39.0)(tsx@4.23.13))
     optionalDependencies:
@@ -7534,19 +7541,19 @@ snapshots:
       '@angular/router': 19.2.25(@angular/common@19.2.25(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(@angular/platform-browser@19.2.25(@angular/animations@19.2.25(@angular/common@19.2.25(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1)))(@angular/common@19.2.25(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1)))(rxjs@7.8.2)
       tslib: 2.8.1
 
-  '@analogjs/vite-plugin-angular@1.22.5(ks2oqpfj2wqnkdymhrujmmbvni)':
+  '@analogjs/vite-plugin-angular@1.22.5(4r4byhhpvsckl5aoiiremgotg4)':
     dependencies:
       ts-morph: 21.0.1
       vfile: 6.0.3
     optionalDependencies:
-      '@angular-devkit/build-angular': 19.2.27(@angular/compiler-cli@19.2.25(@angular/compiler@19.2.25)(typescript@5.9.3))(@angular/compiler@19.2.25)(@angular/platform-server@19.2.25(@angular/common@19.2.25(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/compiler@19.2.25)(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(@angular/platform-browser@19.2.25(@angular/animations@19.2.25(@angular/common@19.2.25(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1)))(@angular/common@19.2.25(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1)))(rxjs@7.8.2))(@angular/ssr@19.2.27(r7mvva2nrs6ijy3mukyjwmodb4))(@types/node@22.20.2)(chokidar@4.0.3)(jiti@2.7.0)(tsx@4.23.13)(typescript@5.9.3)(vite@6.4.3(@types/node@22.20.2)(jiti@2.7.0)(less@4.2.2)(sass@1.85.0)(terser@5.39.0)(tsx@4.23.13))
-      '@angular/build': 19.2.27(@angular/compiler-cli@19.2.25(@angular/compiler@19.2.25)(typescript@5.9.3))(@angular/compiler@19.2.25)(@angular/platform-server@19.2.25(@angular/common@19.2.25(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/compiler@19.2.25)(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(@angular/platform-browser@19.2.25(@angular/animations@19.2.25(@angular/common@19.2.25(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1)))(@angular/common@19.2.25(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1)))(rxjs@7.8.2))(@angular/ssr@19.2.27(r7mvva2nrs6ijy3mukyjwmodb4))(@types/node@22.20.2)(chokidar@4.0.3)(jiti@2.7.0)(less@4.2.2)(postcss@8.5.12)(terser@5.39.0)(tsx@4.23.13)(typescript@5.9.3)
+      '@angular-devkit/build-angular': 19.2.27(@angular/compiler-cli@19.2.25(@angular/compiler@19.2.25)(typescript@5.8.3))(@angular/compiler@19.2.25)(@angular/platform-server@19.2.25(@angular/common@19.2.25(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/compiler@19.2.25)(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(@angular/platform-browser@19.2.25(@angular/animations@19.2.25(@angular/common@19.2.25(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1)))(@angular/common@19.2.25(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1)))(rxjs@7.8.2))(@angular/ssr@19.2.27(r7mvva2nrs6ijy3mukyjwmodb4))(@types/node@22.20.2)(chokidar@4.0.3)(jiti@2.7.0)(tsx@4.23.13)(typescript@5.8.3)(vite@6.4.3(@types/node@22.20.2)(jiti@2.7.0)(less@4.2.2)(sass@1.85.0)(terser@5.39.0)(tsx@4.23.13))
+      '@angular/build': 19.2.27(@angular/compiler-cli@19.2.25(@angular/compiler@19.2.25)(typescript@5.8.3))(@angular/compiler@19.2.25)(@angular/platform-server@19.2.25(@angular/common@19.2.25(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/compiler@19.2.25)(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(@angular/platform-browser@19.2.25(@angular/animations@19.2.25(@angular/common@19.2.25(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1)))(@angular/common@19.2.25(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1)))(rxjs@7.8.2))(@angular/ssr@19.2.27(r7mvva2nrs6ijy3mukyjwmodb4))(@types/node@22.20.2)(chokidar@4.0.3)(jiti@2.7.0)(less@4.2.2)(postcss@8.5.12)(terser@5.39.0)(tsx@4.23.13)(typescript@5.8.3)
 
-  '@analogjs/vite-plugin-nitro@1.22.5(@parcel/watcher@2.6.0)(drizzle-orm@0.38.4(postgres@3.4.9))(encoding@0.1.13)(vite@6.4.3(@types/node@22.20.2)(jiti@2.7.0)(less@4.2.2)(sass@1.85.0)(terser@5.39.0)(tsx@4.23.13))(webpack@5.105.0(esbuild@0.28.2)(postcss@8.5.12))':
+  '@analogjs/vite-plugin-nitro@1.22.5(@parcel/watcher@2.6.0)(drizzle-orm@0.38.4(postgres@3.4.9))(encoding@0.1.13)(vite@6.4.3(@types/node@22.20.2)(jiti@2.7.0)(less@4.2.2)(sass@1.85.0)(terser@5.39.0)(tsx@4.23.13))(webpack@5.105.0(esbuild@0.25.12)(postcss@8.5.12))':
     dependencies:
       defu: 6.1.7
       esbuild: 0.25.12
-      nitropack: 2.13.4(@parcel/watcher@2.6.0)(drizzle-orm@0.38.4(postgres@3.4.9))(encoding@0.1.13)(vite@6.4.3(@types/node@22.20.2)(jiti@2.7.0)(less@4.2.2)(sass@1.85.0)(terser@5.39.0)(tsx@4.23.13))(webpack@5.105.0(esbuild@0.28.2)(postcss@8.5.12))
+      nitropack: 2.13.4(@parcel/watcher@2.6.0)(drizzle-orm@0.38.4(postgres@3.4.9))(encoding@0.1.13)(vite@6.4.3(@types/node@22.20.2)(jiti@2.7.0)(less@4.2.2)(sass@1.85.0)(terser@5.39.0)(tsx@4.23.13))(webpack@5.105.0(esbuild@0.25.12)(postcss@8.5.12))
       radix3: 1.1.2
       xmlbuilder2: 3.1.1
     transitivePeerDependencies:
@@ -7597,14 +7604,14 @@ snapshots:
     transitivePeerDependencies:
       - chokidar
 
-  '@angular-devkit/build-angular@19.2.27(@angular/compiler-cli@19.2.25(@angular/compiler@19.2.25)(typescript@5.9.3))(@angular/compiler@19.2.25)(@angular/platform-server@19.2.25(@angular/common@19.2.25(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/compiler@19.2.25)(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(@angular/platform-browser@19.2.25(@angular/animations@19.2.25(@angular/common@19.2.25(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1)))(@angular/common@19.2.25(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1)))(rxjs@7.8.2))(@angular/ssr@19.2.27(r7mvva2nrs6ijy3mukyjwmodb4))(@types/node@22.20.2)(chokidar@4.0.3)(jiti@2.7.0)(tsx@4.23.13)(typescript@5.9.3)(vite@6.4.3(@types/node@22.20.2)(jiti@2.7.0)(less@4.2.2)(sass@1.85.0)(terser@5.39.0)(tsx@4.23.13))':
+  '@angular-devkit/build-angular@19.2.27(@angular/compiler-cli@19.2.25(@angular/compiler@19.2.25)(typescript@5.8.3))(@angular/compiler@19.2.25)(@angular/platform-server@19.2.25(@angular/common@19.2.25(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/compiler@19.2.25)(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(@angular/platform-browser@19.2.25(@angular/animations@19.2.25(@angular/common@19.2.25(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1)))(@angular/common@19.2.25(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1)))(rxjs@7.8.2))(@angular/ssr@19.2.27(r7mvva2nrs6ijy3mukyjwmodb4))(@types/node@22.20.2)(chokidar@4.0.3)(jiti@2.7.0)(tsx@4.23.13)(typescript@5.8.3)(vite@6.4.3(@types/node@22.20.2)(jiti@2.7.0)(less@4.2.2)(sass@1.85.0)(terser@5.39.0)(tsx@4.23.13))':
     dependencies:
       '@ampproject/remapping': 2.3.0
       '@angular-devkit/architect': 0.1902.27(chokidar@4.0.3)
       '@angular-devkit/build-webpack': 0.1902.27(chokidar@4.0.3)(webpack-dev-server@5.2.2(webpack@5.105.0(esbuild@0.28.0)(postcss@8.5.12)))(webpack@5.105.0(esbuild@0.28.0)(postcss@8.5.12))
       '@angular-devkit/core': 19.2.27(chokidar@4.0.3)
-      '@angular/build': 19.2.27(@angular/compiler-cli@19.2.25(@angular/compiler@19.2.25)(typescript@5.9.3))(@angular/compiler@19.2.25)(@angular/platform-server@19.2.25(@angular/common@19.2.25(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/compiler@19.2.25)(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(@angular/platform-browser@19.2.25(@angular/animations@19.2.25(@angular/common@19.2.25(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1)))(@angular/common@19.2.25(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1)))(rxjs@7.8.2))(@angular/ssr@19.2.27(r7mvva2nrs6ijy3mukyjwmodb4))(@types/node@22.20.2)(chokidar@4.0.3)(jiti@2.7.0)(less@4.2.2)(postcss@8.5.12)(terser@5.39.0)(tsx@4.23.13)(typescript@5.9.3)
-      '@angular/compiler-cli': 19.2.25(@angular/compiler@19.2.25)(typescript@5.9.3)
+      '@angular/build': 19.2.27(@angular/compiler-cli@19.2.25(@angular/compiler@19.2.25)(typescript@5.8.3))(@angular/compiler@19.2.25)(@angular/platform-server@19.2.25(@angular/common@19.2.25(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/compiler@19.2.25)(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(@angular/platform-browser@19.2.25(@angular/animations@19.2.25(@angular/common@19.2.25(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1)))(@angular/common@19.2.25(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1)))(rxjs@7.8.2))(@angular/ssr@19.2.27(r7mvva2nrs6ijy3mukyjwmodb4))(@types/node@22.20.2)(chokidar@4.0.3)(jiti@2.7.0)(less@4.2.2)(postcss@8.5.12)(terser@5.39.0)(tsx@4.23.13)(typescript@5.8.3)
+      '@angular/compiler-cli': 19.2.25(@angular/compiler@19.2.25)(typescript@5.8.3)
       '@babel/core': 7.26.10
       '@babel/generator': 7.26.10
       '@babel/helper-annotate-as-pure': 7.25.9
@@ -7615,7 +7622,7 @@ snapshots:
       '@babel/preset-env': 7.26.9(@babel/core@7.26.10)
       '@babel/runtime': 7.26.10
       '@discoveryjs/json-ext': 0.6.3
-      '@ngtools/webpack': 19.2.27(@angular/compiler-cli@19.2.25(@angular/compiler@19.2.25)(typescript@5.9.3))(typescript@5.9.3)(webpack@5.105.0(esbuild@0.28.0)(postcss@8.5.12))
+      '@ngtools/webpack': 19.2.27(@angular/compiler-cli@19.2.25(@angular/compiler@19.2.25)(typescript@5.8.3))(typescript@5.8.3)(webpack@5.105.0(esbuild@0.28.0)(postcss@8.5.12))
       '@vitejs/plugin-basic-ssl': 1.2.0(vite@6.4.3(@types/node@22.20.2)(jiti@2.7.0)(less@4.2.2)(sass@1.85.0)(terser@5.39.0)(tsx@4.23.13))
       ansi-colors: 4.1.3
       autoprefixer: 10.4.20(postcss@8.5.12)
@@ -7639,7 +7646,7 @@ snapshots:
       picomatch: 4.0.4
       piscina: 4.8.0
       postcss: 8.5.12
-      postcss-loader: 8.1.1(postcss@8.5.12)(typescript@5.9.3)(webpack@5.105.0(esbuild@0.28.0)(postcss@8.5.12))
+      postcss-loader: 8.1.1(postcss@8.5.12)(typescript@5.8.3)(webpack@5.105.0(esbuild@0.28.0)(postcss@8.5.12))
       resolve-url-loader: 5.0.0
       rxjs: 7.8.1
       sass: 1.85.0
@@ -7650,8 +7657,8 @@ snapshots:
       terser: 5.39.0
       tree-kill: 1.2.2
       tslib: 2.8.1
-      typescript: 5.9.3
-      webpack: 5.105.0(esbuild@0.28.2)(postcss@8.5.12)
+      typescript: 5.8.3
+      webpack: 5.105.0(esbuild@0.25.12)(postcss@8.5.12)
       webpack-dev-middleware: 7.4.2(webpack@5.105.0(esbuild@0.28.0)(postcss@8.5.12))
       webpack-dev-server: 5.2.2(webpack@5.105.0(esbuild@0.28.0)(postcss@8.5.12))
       webpack-merge: 6.0.1
@@ -7694,7 +7701,7 @@ snapshots:
     dependencies:
       '@angular-devkit/architect': 0.1902.27(chokidar@4.0.3)
       rxjs: 7.8.1
-      webpack: 5.105.0(esbuild@0.28.2)(postcss@8.5.12)
+      webpack: 5.105.0(esbuild@0.25.12)(postcss@8.5.12)
       webpack-dev-server: 5.2.2(webpack@5.105.0(esbuild@0.28.0)(postcss@8.5.12))
     transitivePeerDependencies:
       - chokidar
@@ -7758,12 +7765,12 @@ snapshots:
       '@angular/core': 19.2.25(rxjs@7.8.2)(zone.js@0.15.1)
       tslib: 2.8.1
 
-  '@angular/build@19.2.27(@angular/compiler-cli@19.2.25(@angular/compiler@19.2.25)(typescript@5.9.3))(@angular/compiler@19.2.25)(@angular/platform-server@19.2.25(@angular/common@19.2.25(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/compiler@19.2.25)(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(@angular/platform-browser@19.2.25(@angular/animations@19.2.25(@angular/common@19.2.25(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1)))(@angular/common@19.2.25(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1)))(rxjs@7.8.2))(@angular/ssr@19.2.27(r7mvva2nrs6ijy3mukyjwmodb4))(@types/node@22.20.2)(chokidar@4.0.3)(jiti@2.7.0)(less@4.2.2)(postcss@8.5.12)(terser@5.39.0)(tsx@4.23.13)(typescript@5.9.3)':
+  '@angular/build@19.2.27(@angular/compiler-cli@19.2.25(@angular/compiler@19.2.25)(typescript@5.8.3))(@angular/compiler@19.2.25)(@angular/platform-server@19.2.25(@angular/common@19.2.25(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/compiler@19.2.25)(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(@angular/platform-browser@19.2.25(@angular/animations@19.2.25(@angular/common@19.2.25(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1)))(@angular/common@19.2.25(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1)))(rxjs@7.8.2))(@angular/ssr@19.2.27(r7mvva2nrs6ijy3mukyjwmodb4))(@types/node@22.20.2)(chokidar@4.0.3)(jiti@2.7.0)(less@4.2.2)(postcss@8.5.12)(terser@5.39.0)(tsx@4.23.13)(typescript@5.8.3)':
     dependencies:
       '@ampproject/remapping': 2.3.0
       '@angular-devkit/architect': 0.1902.27(chokidar@4.0.3)
       '@angular/compiler': 19.2.25
-      '@angular/compiler-cli': 19.2.25(@angular/compiler@19.2.25)(typescript@5.9.3)
+      '@angular/compiler-cli': 19.2.25(@angular/compiler@19.2.25)(typescript@5.8.3)
       '@babel/core': 7.26.10
       '@babel/helper-annotate-as-pure': 7.25.9
       '@babel/helper-split-export-declaration': 7.24.7
@@ -7786,7 +7793,7 @@ snapshots:
       sass: 1.85.0
       semver: 7.7.1
       source-map-support: 0.5.21
-      typescript: 5.9.3
+      typescript: 5.8.3
       vite: 6.4.2(@types/node@22.20.2)(jiti@2.7.0)(less@4.2.2)(sass@1.85.0)(terser@5.39.0)(tsx@4.23.13)
       watchpack: 2.4.2
     optionalDependencies:
@@ -7838,7 +7845,7 @@ snapshots:
       rxjs: 7.8.2
       tslib: 2.8.1
 
-  '@angular/compiler-cli@19.2.25(@angular/compiler@19.2.25)(typescript@5.9.3)':
+  '@angular/compiler-cli@19.2.25(@angular/compiler@19.2.25)(typescript@5.8.3)':
     dependencies:
       '@angular/compiler': 19.2.25
       '@babel/core': 7.26.9
@@ -7848,7 +7855,7 @@ snapshots:
       reflect-metadata: 0.2.2
       semver: 7.8.5
       tslib: 2.8.1
-      typescript: 5.9.3
+      typescript: 5.8.3
       yargs: 17.7.3
     transitivePeerDependencies:
       - supports-color
@@ -9551,12 +9558,12 @@ snapshots:
       '@angular-devkit/core': 17.3.11(chokidar@3.6.0)
       '@angular-devkit/schematics': 17.3.11(chokidar@3.6.0)
       '@angular-devkit/schematics-cli': 17.3.11(chokidar@3.6.0)
-      '@nestjs/schematics': 10.2.3(chokidar@3.6.0)(typescript@5.7.2)
+      '@nestjs/schematics': 10.2.3(chokidar@3.6.0)(typescript@5.8.3)
       chalk: 4.1.2
       chokidar: 3.6.0
       cli-table3: 0.6.5
       commander: 4.1.1
-      fork-ts-checker-webpack-plugin: 9.0.2(typescript@5.7.2)(webpack@5.97.1(esbuild@0.19.12))
+      fork-ts-checker-webpack-plugin: 9.0.2(typescript@5.8.3)(webpack@5.97.1(esbuild@0.19.12))
       glob: 10.4.5
       inquirer: 8.2.6
       node-emoji: 1.11.0
@@ -9564,7 +9571,7 @@ snapshots:
       tree-kill: 1.2.2
       tsconfig-paths: 4.2.0
       tsconfig-paths-webpack-plugin: 4.2.0
-      typescript: 5.7.2
+      typescript: 5.8.3
       webpack: 5.97.1(esbuild@0.19.12)
       webpack-node-externals: 3.0.0
     transitivePeerDependencies:
@@ -9641,25 +9648,14 @@ snapshots:
       - supports-color
       - utf-8-validate
 
-  '@nestjs/schematics@10.2.3(chokidar@3.6.0)(typescript@5.7.2)':
+  '@nestjs/schematics@10.2.3(chokidar@3.6.0)(typescript@5.8.3)':
     dependencies:
       '@angular-devkit/core': 17.3.11(chokidar@3.6.0)
       '@angular-devkit/schematics': 17.3.11(chokidar@3.6.0)
       comment-json: 4.2.5
       jsonc-parser: 3.3.1
       pluralize: 8.0.0
-      typescript: 5.7.2
-    transitivePeerDependencies:
-      - chokidar
-
-  '@nestjs/schematics@10.2.3(chokidar@3.6.0)(typescript@5.9.3)':
-    dependencies:
-      '@angular-devkit/core': 17.3.11(chokidar@3.6.0)
-      '@angular-devkit/schematics': 17.3.11(chokidar@3.6.0)
-      comment-json: 4.2.5
-      jsonc-parser: 3.3.1
-      pluralize: 8.0.0
-      typescript: 5.9.3
+      typescript: 5.8.3
     transitivePeerDependencies:
       - chokidar
 
@@ -9675,11 +9671,11 @@ snapshots:
     optionalDependencies:
       '@nestjs/platform-socket.io': 10.4.22(@nestjs/common@10.4.22(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/websockets@10.4.22)(rxjs@7.8.2)
 
-  '@ngtools/webpack@19.2.27(@angular/compiler-cli@19.2.25(@angular/compiler@19.2.25)(typescript@5.9.3))(typescript@5.9.3)(webpack@5.105.0(esbuild@0.28.0)(postcss@8.5.12))':
+  '@ngtools/webpack@19.2.27(@angular/compiler-cli@19.2.25(@angular/compiler@19.2.25)(typescript@5.8.3))(typescript@5.8.3)(webpack@5.105.0(esbuild@0.28.0)(postcss@8.5.12))':
     dependencies:
-      '@angular/compiler-cli': 19.2.25(@angular/compiler@19.2.25)(typescript@5.9.3)
-      typescript: 5.9.3
-      webpack: 5.105.0(esbuild@0.28.2)(postcss@8.5.12)
+      '@angular/compiler-cli': 19.2.25(@angular/compiler@19.2.25)(typescript@5.8.3)
+      typescript: 5.8.3
+      webpack: 5.105.0(esbuild@0.25.12)(postcss@8.5.12)
 
   '@nodelib/fs.scandir@2.1.5':
     dependencies:
@@ -9880,7 +9876,7 @@ snapshots:
       detect-libc: 2.1.2
       is-glob: 4.0.3
       node-addon-api: 7.1.1
-      picomatch: 4.0.4
+      picomatch: 4.0.7
     optionalDependencies:
       '@parcel/watcher-android-arm64': 2.6.0
       '@parcel/watcher-darwin-arm64': 2.6.0
@@ -10327,11 +10323,11 @@ snapshots:
     dependencies:
       '@types/node': 22.20.2
 
-  '@unocss/astro@0.65.4(rollup@4.63.1)(vite@6.4.3(@types/node@22.20.2)(jiti@2.7.0)(less@4.2.2)(sass@1.85.0)(terser@5.39.0)(tsx@4.23.13))(vue@3.5.42(typescript@5.9.3))':
+  '@unocss/astro@0.65.4(rollup@4.63.1)(vite@6.4.3(@types/node@22.20.2)(jiti@2.7.0)(less@4.2.2)(sass@1.85.0)(terser@5.39.0)(tsx@4.23.13))(vue@3.5.42(typescript@5.8.3))':
     dependencies:
       '@unocss/core': 0.65.4
       '@unocss/reset': 0.65.4
-      '@unocss/vite': 0.65.4(rollup@4.63.1)(vite@6.4.3(@types/node@22.20.2)(jiti@2.7.0)(less@4.2.2)(sass@1.85.0)(terser@5.39.0)(tsx@4.23.13))(vue@3.5.42(typescript@5.9.3))
+      '@unocss/vite': 0.65.4(rollup@4.63.1)(vite@6.4.3(@types/node@22.20.2)(jiti@2.7.0)(less@4.2.2)(sass@1.85.0)(terser@5.39.0)(tsx@4.23.13))(vue@3.5.42(typescript@5.8.3))
     optionalDependencies:
       vite: 6.4.3(@types/node@22.20.2)(jiti@2.7.0)(less@4.2.2)(sass@1.85.0)(terser@5.39.0)(tsx@4.23.13)
     transitivePeerDependencies:
@@ -10339,11 +10335,11 @@ snapshots:
       - supports-color
       - vue
 
-  '@unocss/astro@0.65.4(rollup@4.63.1)(vite@6.4.3(@types/node@22.20.2)(jiti@2.7.0)(less@4.2.2)(sass@1.85.0)(terser@5.51.2)(tsx@4.23.13))(vue@3.5.42(typescript@5.9.3))':
+  '@unocss/astro@0.65.4(rollup@4.63.1)(vite@6.4.3(@types/node@22.20.2)(jiti@2.7.0)(less@4.2.2)(sass@1.85.0)(terser@5.51.2)(tsx@4.23.13))':
     dependencies:
       '@unocss/core': 0.65.4
       '@unocss/reset': 0.65.4
-      '@unocss/vite': 0.65.4(rollup@4.63.1)(vite@6.4.3(@types/node@22.20.2)(jiti@2.7.0)(less@4.2.2)(sass@1.85.0)(terser@5.51.2)(tsx@4.23.13))(vue@3.5.42(typescript@5.9.3))
+      '@unocss/vite': 0.65.4(rollup@4.63.1)(vite@6.4.3(@types/node@22.20.2)(jiti@2.7.0)(less@4.2.2)(sass@1.85.0)(terser@5.51.2)(tsx@4.23.13))
     optionalDependencies:
       vite: 6.4.3(@types/node@22.20.2)(jiti@2.7.0)(less@4.2.2)(sass@1.85.0)(terser@5.51.2)(tsx@4.23.13)
     transitivePeerDependencies:
@@ -10383,14 +10379,14 @@ snapshots:
     dependencies:
       '@unocss/core': 0.65.4
 
-  '@unocss/inspector@0.65.4(vue@3.5.42(typescript@5.9.3))':
+  '@unocss/inspector@0.65.4(vue@3.5.42(typescript@5.8.3))':
     dependencies:
       '@unocss/core': 0.65.4
       '@unocss/rule-utils': 0.65.4
       colorette: 2.0.20
       gzip-size: 6.0.0
       sirv: 3.0.2
-      vue-flow-layout: 0.1.1(vue@3.5.42(typescript@5.9.3))
+      vue-flow-layout: 0.1.1(vue@3.5.42(typescript@5.8.3))
     transitivePeerDependencies:
       - vue
 
@@ -10486,13 +10482,13 @@ snapshots:
     dependencies:
       '@unocss/core': 0.65.4
 
-  '@unocss/vite@0.65.4(rollup@4.63.1)(vite@6.4.3(@types/node@22.20.2)(jiti@2.7.0)(less@4.2.2)(sass@1.85.0)(terser@5.39.0)(tsx@4.23.13))(vue@3.5.42(typescript@5.9.3))':
+  '@unocss/vite@0.65.4(rollup@4.63.1)(vite@6.4.3(@types/node@22.20.2)(jiti@2.7.0)(less@4.2.2)(sass@1.85.0)(terser@5.39.0)(tsx@4.23.13))(vue@3.5.42(typescript@5.8.3))':
     dependencies:
       '@ampproject/remapping': 2.3.0
       '@rollup/pluginutils': 5.4.0(rollup@4.63.1)
       '@unocss/config': 0.65.4
       '@unocss/core': 0.65.4
-      '@unocss/inspector': 0.65.4(vue@3.5.42(typescript@5.9.3))
+      '@unocss/inspector': 0.65.4(vue@3.5.42(typescript@5.8.3))
       chokidar: 3.6.0
       magic-string: 0.30.21
       tinyglobby: 0.2.17
@@ -10502,13 +10498,13 @@ snapshots:
       - supports-color
       - vue
 
-  '@unocss/vite@0.65.4(rollup@4.63.1)(vite@6.4.3(@types/node@22.20.2)(jiti@2.7.0)(less@4.2.2)(sass@1.85.0)(terser@5.51.2)(tsx@4.23.13))(vue@3.5.42(typescript@5.9.3))':
+  '@unocss/vite@0.65.4(rollup@4.63.1)(vite@6.4.3(@types/node@22.20.2)(jiti@2.7.0)(less@4.2.2)(sass@1.85.0)(terser@5.51.2)(tsx@4.23.13))':
     dependencies:
       '@ampproject/remapping': 2.3.0
       '@rollup/pluginutils': 5.4.0(rollup@4.63.1)
       '@unocss/config': 0.65.4
       '@unocss/core': 0.65.4
-      '@unocss/inspector': 0.65.4(vue@3.5.42(typescript@5.9.3))
+      '@unocss/inspector': 0.65.4(vue@3.5.42(typescript@5.8.3))
       chokidar: 3.6.0
       magic-string: 0.30.21
       tinyglobby: 0.2.17
@@ -10884,7 +10880,7 @@ snapshots:
       '@babel/core': 7.26.10
       find-cache-dir: 4.0.0
       schema-utils: 4.4.0
-      webpack: 5.105.0(esbuild@0.28.2)(postcss@8.5.12)
+      webpack: 5.105.0(esbuild@0.25.12)(postcss@8.5.12)
 
   babel-plugin-polyfill-corejs2@0.4.17(@babel/core@7.26.10):
     dependencies:
@@ -11333,7 +11329,7 @@ snapshots:
       normalize-path: 3.0.0
       schema-utils: 4.4.0
       serialize-javascript: 6.0.2
-      webpack: 5.105.0(esbuild@0.28.2)(postcss@8.5.12)
+      webpack: 5.105.0(esbuild@0.25.12)(postcss@8.5.12)
 
   core-js-compat@3.50.0:
     dependencies:
@@ -11351,23 +11347,23 @@ snapshots:
       object-assign: 4.1.1
       vary: 1.1.2
 
-  cosmiconfig@8.3.6(typescript@5.7.2):
+  cosmiconfig@8.3.6(typescript@5.8.3):
     dependencies:
       import-fresh: 3.3.1
       js-yaml: 4.3.2
       parse-json: 5.2.0
       path-type: 4.0.0
     optionalDependencies:
-      typescript: 5.7.2
+      typescript: 5.8.3
 
-  cosmiconfig@9.0.2(typescript@5.9.3):
+  cosmiconfig@9.0.2(typescript@5.8.3):
     dependencies:
       env-paths: 2.2.1
       import-fresh: 3.3.1
       js-yaml: 4.3.2
       parse-json: 5.2.0
     optionalDependencies:
-      typescript: 5.9.3
+      typescript: 5.8.3
 
   crc-32@1.2.2: {}
 
@@ -11401,7 +11397,7 @@ snapshots:
       postcss-value-parser: 4.2.0
       semver: 7.7.1
     optionalDependencies:
-      webpack: 5.105.0(esbuild@0.28.2)(postcss@8.5.12)
+      webpack: 5.105.0(esbuild@0.25.12)(postcss@8.5.12)
 
   css-select@5.2.2:
     dependencies:
@@ -12025,12 +12021,12 @@ snapshots:
       cross-spawn: 7.0.6
       signal-exit: 4.1.0
 
-  fork-ts-checker-webpack-plugin@9.0.2(typescript@5.7.2)(webpack@5.97.1(esbuild@0.19.12)):
+  fork-ts-checker-webpack-plugin@9.0.2(typescript@5.8.3)(webpack@5.97.1(esbuild@0.19.12)):
     dependencies:
       '@babel/code-frame': 7.29.7
       chalk: 4.1.2
       chokidar: 3.6.0
-      cosmiconfig: 8.3.6(typescript@5.7.2)
+      cosmiconfig: 8.3.6(typescript@5.8.3)
       deepmerge: 4.3.1
       fs-extra: 10.1.0
       memfs: 3.5.3
@@ -12039,7 +12035,7 @@ snapshots:
       schema-utils: 3.3.0
       semver: 7.8.5
       tapable: 2.3.3
-      typescript: 5.7.2
+      typescript: 5.8.3
       webpack: 5.97.1(esbuild@0.19.12)
 
   forwarded@0.2.0: {}
@@ -12592,7 +12588,7 @@ snapshots:
     dependencies:
       less: 4.2.2
     optionalDependencies:
-      webpack: 5.105.0(esbuild@0.28.2)(postcss@8.5.12)
+      webpack: 5.105.0(esbuild@0.25.12)(postcss@8.5.12)
 
   less@4.2.2:
     dependencies:
@@ -12612,7 +12608,7 @@ snapshots:
     dependencies:
       webpack-sources: 3.5.1
     optionalDependencies:
-      webpack: 5.105.0(esbuild@0.28.2)(postcss@8.5.12)
+      webpack: 5.105.0(esbuild@0.25.12)(postcss@8.5.12)
 
   lines-and-columns@1.2.4: {}
 
@@ -12838,7 +12834,7 @@ snapshots:
     dependencies:
       schema-utils: 4.4.0
       tapable: 2.3.3
-      webpack: 5.105.0(esbuild@0.28.2)(postcss@8.5.12)
+      webpack: 5.105.0(esbuild@0.25.12)(postcss@8.5.12)
 
   minimalistic-assert@1.0.1: {}
 
@@ -12978,7 +12974,7 @@ snapshots:
 
   neo-async@2.6.2: {}
 
-  nitropack@2.13.4(@parcel/watcher@2.6.0)(drizzle-orm@0.38.4(postgres@3.4.9))(encoding@0.1.13)(vite@6.4.3(@types/node@22.20.2)(jiti@2.7.0)(less@4.2.2)(sass@1.85.0)(terser@5.39.0)(tsx@4.23.13))(webpack@5.105.0(esbuild@0.28.2)(postcss@8.5.12)):
+  nitropack@2.13.4(@parcel/watcher@2.6.0)(drizzle-orm@0.38.4(postgres@3.4.9))(encoding@0.1.13)(vite@6.4.3(@types/node@22.20.2)(jiti@2.7.0)(less@4.2.2)(sass@1.85.0)(terser@5.39.0)(tsx@4.23.13))(webpack@5.105.0(esbuild@0.25.12)(postcss@8.5.12)):
     dependencies:
       '@cloudflare/kv-asset-handler': 0.4.2
       '@rollup/plugin-alias': 6.0.0(rollup@4.63.1)
@@ -13043,7 +13039,7 @@ snapshots:
       uncrypto: 0.1.3
       unctx: 2.5.0
       unenv: 2.0.0-rc.24
-      unimport: 6.5.0(esbuild@0.28.2)(rollup@4.63.1)(vite@6.4.3(@types/node@22.20.2)(jiti@2.7.0)(less@4.2.2)(sass@1.85.0)(terser@5.39.0)(tsx@4.23.13))(webpack@5.105.0(esbuild@0.28.2)(postcss@8.5.12))
+      unimport: 6.5.0(esbuild@0.28.2)(rollup@4.63.1)(vite@6.4.3(@types/node@22.20.2)(jiti@2.7.0)(less@4.2.2)(sass@1.85.0)(terser@5.39.0)(tsx@4.23.13))(webpack@5.105.0(esbuild@0.25.12)(postcss@8.5.12))
       unplugin-utils: 0.3.2
       unstorage: 1.17.5(db0@0.3.4(drizzle-orm@0.38.4(postgres@3.4.9)))(ioredis@5.11.1)
       untyped: 2.0.0
@@ -13418,14 +13414,14 @@ snapshots:
 
   pluralize@8.0.0: {}
 
-  postcss-loader@8.1.1(postcss@8.5.12)(typescript@5.9.3)(webpack@5.105.0(esbuild@0.28.0)(postcss@8.5.12)):
+  postcss-loader@8.1.1(postcss@8.5.12)(typescript@5.8.3)(webpack@5.105.0(esbuild@0.28.0)(postcss@8.5.12)):
     dependencies:
-      cosmiconfig: 9.0.2(typescript@5.9.3)
+      cosmiconfig: 9.0.2(typescript@5.8.3)
       jiti: 1.21.7
       postcss: 8.5.12
       semver: 7.7.1
     optionalDependencies:
-      webpack: 5.105.0(esbuild@0.28.2)(postcss@8.5.12)
+      webpack: 5.105.0(esbuild@0.25.12)(postcss@8.5.12)
     transitivePeerDependencies:
       - typescript
 
@@ -13767,7 +13763,7 @@ snapshots:
       neo-async: 2.6.2
     optionalDependencies:
       sass: 1.85.0
-      webpack: 5.105.0(esbuild@0.28.2)(postcss@8.5.12)
+      webpack: 5.105.0(esbuild@0.25.12)(postcss@8.5.12)
 
   sass@1.85.0:
     dependencies:
@@ -14055,7 +14051,7 @@ snapshots:
     dependencies:
       iconv-lite: 0.6.3
       source-map-js: 1.2.1
-      webpack: 5.105.0(esbuild@0.28.2)(postcss@8.5.12)
+      webpack: 5.105.0(esbuild@0.25.12)(postcss@8.5.12)
 
   source-map-support@0.5.21:
     dependencies:
@@ -14246,15 +14242,15 @@ snapshots:
     optionalDependencies:
       esbuild: 0.19.12
 
-  terser-webpack-plugin@5.6.1(esbuild@0.28.2)(postcss@8.5.12)(webpack@5.105.0(esbuild@0.28.0)(postcss@8.5.12)):
+  terser-webpack-plugin@5.6.1(esbuild@0.25.12)(postcss@8.5.12)(webpack@5.105.0(esbuild@0.28.0)(postcss@8.5.12)):
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
       jest-worker: 27.5.1
       schema-utils: 4.4.0
       terser: 5.51.2
-      webpack: 5.105.0(esbuild@0.28.2)(postcss@8.5.12)
+      webpack: 5.105.0(esbuild@0.25.12)(postcss@8.5.12)
     optionalDependencies:
-      esbuild: 0.28.2
+      esbuild: 0.25.12
       postcss: 8.5.12
 
   terser@5.39.0:
@@ -14388,9 +14384,7 @@ snapshots:
 
   typedarray@0.0.6: {}
 
-  typescript@5.7.2: {}
-
-  typescript@5.9.3: {}
+  typescript@5.8.3: {}
 
   ufo@1.6.4: {}
 
@@ -14440,7 +14434,7 @@ snapshots:
 
   unicorn-magic@0.4.0: {}
 
-  unimport@6.5.0(esbuild@0.28.2)(rollup@4.63.1)(vite@6.4.3(@types/node@22.20.2)(jiti@2.7.0)(less@4.2.2)(sass@1.85.0)(terser@5.39.0)(tsx@4.23.13))(webpack@5.105.0(esbuild@0.28.2)(postcss@8.5.12)):
+  unimport@6.5.0(esbuild@0.28.2)(rollup@4.63.1)(vite@6.4.3(@types/node@22.20.2)(jiti@2.7.0)(less@4.2.2)(sass@1.85.0)(terser@5.39.0)(tsx@4.23.13))(webpack@5.105.0(esbuild@0.25.12)(postcss@8.5.12)):
     dependencies:
       acorn: 8.18.0
       escape-string-regexp: 5.0.0
@@ -14454,7 +14448,7 @@ snapshots:
       scule: 1.3.0
       strip-literal: 4.0.0
       tinyglobby: 0.2.17
-      unplugin: 3.3.0(esbuild@0.28.2)(rollup@4.63.1)(vite@6.4.3(@types/node@22.20.2)(jiti@2.7.0)(less@4.2.2)(sass@1.85.0)(terser@5.39.0)(tsx@4.23.13))(webpack@5.105.0(esbuild@0.28.2)(postcss@8.5.12))
+      unplugin: 3.3.0(esbuild@0.28.2)(rollup@4.63.1)(vite@6.4.3(@types/node@22.20.2)(jiti@2.7.0)(less@4.2.2)(sass@1.85.0)(terser@5.39.0)(tsx@4.23.13))(webpack@5.105.0(esbuild@0.25.12)(postcss@8.5.12))
       unplugin-utils: 0.3.2
     transitivePeerDependencies:
       - '@farmfe/core'
@@ -14480,9 +14474,9 @@ snapshots:
 
   universalify@2.0.1: {}
 
-  unocss@0.65.4(postcss@8.5.12)(rollup@4.63.1)(vite@6.4.3(@types/node@22.20.2)(jiti@2.7.0)(less@4.2.2)(sass@1.85.0)(terser@5.39.0)(tsx@4.23.13))(vue@3.5.42(typescript@5.9.3)):
+  unocss@0.65.4(postcss@8.5.12)(rollup@4.63.1)(vite@6.4.3(@types/node@22.20.2)(jiti@2.7.0)(less@4.2.2)(sass@1.85.0)(terser@5.39.0)(tsx@4.23.13))(vue@3.5.42(typescript@5.8.3)):
     dependencies:
-      '@unocss/astro': 0.65.4(rollup@4.63.1)(vite@6.4.3(@types/node@22.20.2)(jiti@2.7.0)(less@4.2.2)(sass@1.85.0)(terser@5.39.0)(tsx@4.23.13))(vue@3.5.42(typescript@5.9.3))
+      '@unocss/astro': 0.65.4(rollup@4.63.1)(vite@6.4.3(@types/node@22.20.2)(jiti@2.7.0)(less@4.2.2)(sass@1.85.0)(terser@5.39.0)(tsx@4.23.13))(vue@3.5.42(typescript@5.8.3))
       '@unocss/cli': 0.65.4(rollup@4.63.1)
       '@unocss/core': 0.65.4
       '@unocss/postcss': 0.65.4(postcss@8.5.12)
@@ -14498,7 +14492,7 @@ snapshots:
       '@unocss/transformer-compile-class': 0.65.4
       '@unocss/transformer-directives': 0.65.4
       '@unocss/transformer-variant-group': 0.65.4
-      '@unocss/vite': 0.65.4(rollup@4.63.1)(vite@6.4.3(@types/node@22.20.2)(jiti@2.7.0)(less@4.2.2)(sass@1.85.0)(terser@5.39.0)(tsx@4.23.13))(vue@3.5.42(typescript@5.9.3))
+      '@unocss/vite': 0.65.4(rollup@4.63.1)(vite@6.4.3(@types/node@22.20.2)(jiti@2.7.0)(less@4.2.2)(sass@1.85.0)(terser@5.39.0)(tsx@4.23.13))(vue@3.5.42(typescript@5.8.3))
     optionalDependencies:
       vite: 6.4.3(@types/node@22.20.2)(jiti@2.7.0)(less@4.2.2)(sass@1.85.0)(terser@5.39.0)(tsx@4.23.13)
     transitivePeerDependencies:
@@ -14507,9 +14501,9 @@ snapshots:
       - supports-color
       - vue
 
-  unocss@0.65.4(postcss@8.5.28)(rollup@4.63.1)(vite@6.4.3(@types/node@22.20.2)(jiti@2.7.0)(less@4.2.2)(sass@1.85.0)(terser@5.51.2)(tsx@4.23.13))(vue@3.5.42(typescript@5.9.3)):
+  unocss@0.65.4(postcss@8.5.28)(rollup@4.63.1)(vite@6.4.3(@types/node@22.20.2)(jiti@2.7.0)(less@4.2.2)(sass@1.85.0)(terser@5.51.2)(tsx@4.23.13)):
     dependencies:
-      '@unocss/astro': 0.65.4(rollup@4.63.1)(vite@6.4.3(@types/node@22.20.2)(jiti@2.7.0)(less@4.2.2)(sass@1.85.0)(terser@5.51.2)(tsx@4.23.13))(vue@3.5.42(typescript@5.9.3))
+      '@unocss/astro': 0.65.4(rollup@4.63.1)(vite@6.4.3(@types/node@22.20.2)(jiti@2.7.0)(less@4.2.2)(sass@1.85.0)(terser@5.51.2)(tsx@4.23.13))
       '@unocss/cli': 0.65.4(rollup@4.63.1)
       '@unocss/core': 0.65.4
       '@unocss/postcss': 0.65.4(postcss@8.5.28)
@@ -14525,7 +14519,7 @@ snapshots:
       '@unocss/transformer-compile-class': 0.65.4
       '@unocss/transformer-directives': 0.65.4
       '@unocss/transformer-variant-group': 0.65.4
-      '@unocss/vite': 0.65.4(rollup@4.63.1)(vite@6.4.3(@types/node@22.20.2)(jiti@2.7.0)(less@4.2.2)(sass@1.85.0)(terser@5.51.2)(tsx@4.23.13))(vue@3.5.42(typescript@5.9.3))
+      '@unocss/vite': 0.65.4(rollup@4.63.1)(vite@6.4.3(@types/node@22.20.2)(jiti@2.7.0)(less@4.2.2)(sass@1.85.0)(terser@5.51.2)(tsx@4.23.13))
     optionalDependencies:
       vite: 6.4.3(@types/node@22.20.2)(jiti@2.7.0)(less@4.2.2)(sass@1.85.0)(terser@5.51.2)(tsx@4.23.13)
     transitivePeerDependencies:
@@ -14548,7 +14542,7 @@ snapshots:
       picomatch: 4.0.7
       webpack-virtual-modules: 0.6.2
 
-  unplugin@3.3.0(esbuild@0.28.2)(rollup@4.63.1)(vite@6.4.3(@types/node@22.20.2)(jiti@2.7.0)(less@4.2.2)(sass@1.85.0)(terser@5.39.0)(tsx@4.23.13))(webpack@5.105.0(esbuild@0.28.2)(postcss@8.5.12)):
+  unplugin@3.3.0(esbuild@0.28.2)(rollup@4.63.1)(vite@6.4.3(@types/node@22.20.2)(jiti@2.7.0)(less@4.2.2)(sass@1.85.0)(terser@5.39.0)(tsx@4.23.13))(webpack@5.105.0(esbuild@0.25.12)(postcss@8.5.12)):
     dependencies:
       '@jridgewell/remapping': 2.3.5
       picomatch: 4.0.7
@@ -14557,7 +14551,7 @@ snapshots:
       esbuild: 0.28.2
       rollup: 4.63.1
       vite: 6.4.3(@types/node@22.20.2)(jiti@2.7.0)(less@4.2.2)(sass@1.85.0)(terser@5.39.0)(tsx@4.23.13)
-      webpack: 5.105.0(esbuild@0.28.2)(postcss@8.5.12)
+      webpack: 5.105.0(esbuild@0.25.12)(postcss@8.5.12)
 
   unstorage@1.17.5(db0@0.3.4(drizzle-orm@0.38.4(postgres@3.4.9)))(ioredis@5.11.1):
     dependencies:
@@ -14749,11 +14743,11 @@ snapshots:
       - supports-color
       - terser
 
-  vue-flow-layout@0.1.1(vue@3.5.42(typescript@5.9.3)):
+  vue-flow-layout@0.1.1(vue@3.5.42(typescript@5.8.3)):
     dependencies:
-      vue: 3.5.42(typescript@5.9.3)
+      vue: 3.5.42(typescript@5.8.3)
 
-  vue@3.5.42(typescript@5.9.3):
+  vue@3.5.42(typescript@5.8.3):
     dependencies:
       '@vue/compiler-dom': 3.5.42
       '@vue/compiler-sfc': 3.5.42
@@ -14761,7 +14755,7 @@ snapshots:
       '@vue/server-renderer': 3.5.42
       '@vue/shared': 3.5.42
     optionalDependencies:
-      typescript: 5.9.3
+      typescript: 5.8.3
 
   watchpack@2.4.2:
     dependencies:
@@ -14794,7 +14788,7 @@ snapshots:
       range-parser: 1.3.0
       schema-utils: 4.4.0
     optionalDependencies:
-      webpack: 5.105.0(esbuild@0.28.2)(postcss@8.5.12)
+      webpack: 5.105.0(esbuild@0.25.12)(postcss@8.5.12)
 
   webpack-dev-server@5.2.2(webpack@5.105.0(esbuild@0.28.0)(postcss@8.5.12)):
     dependencies:
@@ -14827,7 +14821,7 @@ snapshots:
       webpack-dev-middleware: 7.4.2(webpack@5.105.0(esbuild@0.28.0)(postcss@8.5.12))
       ws: 8.21.3
     optionalDependencies:
-      webpack: 5.105.0(esbuild@0.28.2)(postcss@8.5.12)
+      webpack: 5.105.0(esbuild@0.25.12)(postcss@8.5.12)
     transitivePeerDependencies:
       - bufferutil
       - debug
@@ -14847,11 +14841,11 @@ snapshots:
   webpack-subresource-integrity@5.1.0(webpack@5.105.0(esbuild@0.28.0)(postcss@8.5.12)):
     dependencies:
       typed-assert: 1.0.9
-      webpack: 5.105.0(esbuild@0.28.2)(postcss@8.5.12)
+      webpack: 5.105.0(esbuild@0.25.12)(postcss@8.5.12)
 
   webpack-virtual-modules@0.6.2: {}
 
-  webpack@5.105.0(esbuild@0.28.2)(postcss@8.5.12):
+  webpack@5.105.0(esbuild@0.25.12)(postcss@8.5.12):
     dependencies:
       '@types/eslint-scope': 3.7.7
       '@types/estree': 1.0.9
@@ -14875,7 +14869,7 @@ snapshots:
       neo-async: 2.6.2
       schema-utils: 4.4.0
       tapable: 2.3.3
-      terser-webpack-plugin: 5.6.1(esbuild@0.28.2)(postcss@8.5.12)(webpack@5.105.0(esbuild@0.28.0)(postcss@8.5.12))
+      terser-webpack-plugin: 5.6.1(esbuild@0.25.12)(postcss@8.5.12)(webpack@5.105.0(esbuild@0.28.0)(postcss@8.5.12))
       watchpack: 2.5.2
       webpack-sources: 3.5.1
     transitivePeerDependencies:

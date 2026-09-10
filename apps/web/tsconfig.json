@@ -1,0 +1,16 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/app/*"],
+      "@fulala/domain": ["../../packages/domain/src/index.js"],
+      "@fulala/domain/*": ["../../packages/domain/src/*"]
+    },
+    "types": ["vite/client", "node"],
+    "outDir": "./dist",
+    "declaration": false
+  },
+  "include": ["src", "vite.config.ts", "uno.config.ts"],
+  "exclude": ["node_modules", "dist"]
+}

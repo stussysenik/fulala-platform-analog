@@ -15,6 +15,11 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule, { cors: true })
   const logger = new Logger('Bootstrap')
 
+  // Namespace every route under /api (e.g. /api/orders, /api/auth). The web app
+  // proxies /api/* to this server in dev; in production the same prefix lets a
+  // frontier reverse-proxy route to the API by path.
+  app.setGlobalPrefix('api', { exclude: ['health'] })
+
   const corsOrigin = process.env.CORS_ORIGIN ?? 'http://localhost:4200'
   app.enableCors({ origin: corsOrigin, credentials: true })
 
