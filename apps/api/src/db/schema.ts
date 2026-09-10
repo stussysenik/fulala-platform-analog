@@ -152,6 +152,8 @@ export const menuItems = pgTable(
     dietaryTags: jsonb('dietary_tags'),
     department: text('department'),
     variants: jsonb('variants'),
+    /** Per-item override of the VAT rate, in basis points (e.g. 1200 = 12%). Null = use the config default. */
+    vatRateOverride: integer('vat_rate_override'),
     storeId: text('store_id').references(() => stores.id),
     createdAt: epochMs('created_at').notNull(),
     updatedAt: epochMs('updated_at').notNull(),
@@ -188,6 +190,12 @@ export const orders = pgTable(
     createdAt: epochMs('created_at').notNull(),
     dueAt: epochMs('due_at').notNull(),
     storeId: text('store_id').references(() => stores.id),
+    /**
+     * Optimistic-concurrency token — bumped on every applied transition. The client
+     * sends its last-seen version with each mutation; a stale version is rejected
+     * so two actors can't both advance the same order (drift reconciliation).
+     */
+    stateVersion: integer('state_version').notNull().default(0),
   },
   t => [
     index('idx_orders_status').on(t.status),
@@ -211,6 +219,14 @@ export const orderLines = pgTable('order_lines', {
   note: text('note'),
   sortOrder: integer('sort_order').notNull().default(0),
   department: text('department').notNull().default('kitchen'),
+  /** Snapshotted VAT rate in basis points for this line (e.g. 1200 = 12%). */
+  vatRate: integer('vat_rate').notNull().default(1200),
+  /** Pre-tax line total in Cents (= unitPrice * quantity, since VAT is inclusive this is derived). */
+  lineSubtotal: integer('line_subtotal').notNull().default(0),
+  /** VAT amount for this line in Cents. */
+  lineTax: integer('line_tax').notNull().default(0),
+  /** Inclusive line total in Cents (= lineSubtotal + lineTax). */
+  lineTotal: integer('line_total').notNull().default(0),
 })
 
 export const payments = pgTable('payments', {

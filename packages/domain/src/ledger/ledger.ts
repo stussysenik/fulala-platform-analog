@@ -45,15 +45,17 @@ export function canonicalize(input: AppendInput): string {
 }
 
 // Minimal shape we need from the platform crypto object — avoids referencing the
-// DOM `Crypto` global so this isomorphic module typechecks without the DOM lib.
+// DOM `Crypto`/`SubtleCrypto` globals so this isomorphic module typechecks without
+// the DOM lib. This describes `SubtleCrypto` (whose `.digest` we call).
 interface SubtleLike {
   digest: (algo: string, data: Uint8Array) => Promise<ArrayBuffer>
 }
 
 async function sha256Hex(input: string): Promise<string> {
   const data = new TextEncoder().encode(input)
-  // Prefer globalThis.crypto (browser + Node 18+); fall back for older runtimes.
-  const subtle = (globalThis as unknown as { crypto?: SubtleLike }).crypto
+  // Prefer globalThis.crypto.subtle (browser + Node 18+); `.digest` lives on the
+  // `SubtleCrypto` object, not `Crypto` itself. Fall back for older runtimes.
+  const subtle = (globalThis as unknown as { crypto?: { subtle?: SubtleLike } }).crypto?.subtle
   if (subtle) {
     const buf = await subtle.digest('SHA-256', data)
     return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('')

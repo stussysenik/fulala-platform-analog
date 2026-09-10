@@ -7,8 +7,8 @@ import type { Role } from "../types/index.js"
 
 /** Role hierarchy — higher roles include the lower ones' access. */
 export const ROLE_RANK: Record<Role, number> = {
-  kitchen: 1,
-  waiter: 2,
+  waiter: 1,
+  kitchen: 2,
   manager: 3,
   owner: 4,
 }
@@ -18,11 +18,18 @@ export function roleSatisfies(role: Role, required: Role): boolean {
   return ROLE_RANK[role] >= ROLE_RANK[required]
 }
 
-/** The minimum role that can mutate a given resource — centralizes the policy. */
+/**
+ * The minimum role that can perform a given action — centralizes the policy.
+ *
+ * Faithful to the original Fulala platform: order *creation* is public (guest QR
+ * ordering — no account needed), so it has NO entry here; the create endpoint is
+ * marked `@Public()` and resolves the actor from the session only if one is present.
+ * Order *advancement* requires `waiter` minimum — with the hierarchy
+ * `waiter:1, kitchen:2, manager:3, owner:4`, any authenticated staff can advance.
+ */
 export const MIN_ROLE_FOR: Record<string, Role> = {
-  "order:advance": "kitchen",
+  "order:advance": "waiter",
   "order:cancel": "waiter",
-  "order:create": "waiter",
   "menu:write": "manager",
   "tables:write": "manager",
   "staff:write": "owner",

@@ -8,6 +8,20 @@
       "when": 1788998396352,
       "tag": "0000_bizarre_doctor_faustus",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1789000733283,
+      "tag": "0001_jazzy_centennial",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1789000792333,
+      "tag": "0002_tranquil_sersi",
+      "breakpoints": true
     }
   ]
 }

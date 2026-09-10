@@ -29,8 +29,6 @@ export class SessionGuard implements CanActivate {
       context.getHandler(),
       context.getClass(),
     ])
-    if (isPublic) return true
-
     const req = context.switchToHttp().getRequest<AuthRequest & { cookies?: Record<string, string> }>()
     const token = this.extractToken(req)
     const user = token ? await this.auth.resolveUser(token) : null
@@ -39,6 +37,15 @@ export class SessionGuard implements CanActivate {
       context.getHandler(),
       context.getClass(),
     ])
+
+    // Public routes (e.g. guest QR order creation) allow anonymous access but are
+    // still session-aware: if a valid session is present, attach the user so the
+    // handler can attribute the action. This mirrors the original Fulala platform,
+    // where POST /api/order is public yet reads the Bearer token when present.
+    if (isPublic) {
+      if (user) req.user = user
+      return true
+    }
 
     if (!user) throw new UnauthorizedException('authentication required')
     if (requiredAction && !can(user.role, requiredAction)) {

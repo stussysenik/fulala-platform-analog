@@ -8,9 +8,9 @@
  */
 
 import { Context, Effect, Layer } from 'effect'
-import { eq, and, asc, desc, sql, type SQL } from 'drizzle-orm'
+import { eq, and, asc, desc, sql, inArray, type SQL } from 'drizzle-orm'
 import { getDb, type DB } from './client.js'
-import { DbError, NotFoundError } from './errors.js'
+import { DbError, NotFoundError, ConflictError } from './errors.js'
 import {
   type Category,
   type MenuItem,
@@ -41,8 +41,22 @@ export interface Database {
   readonly getMenuItem: (id: string) => Effect.Effect<MenuItem, NotFoundError | DbError>
   readonly getOrder: (id: string) => Effect.Effect<Order & { lines: OrderLine[]; payments: Payment[] }, NotFoundError | DbError>
   readonly listOpenOrders: () => Effect.Effect<Order[], DbError>
+  /** Open orders with their lines attached — what the KDS board renders. */
+  readonly listOpenOrdersWithLines: () => Effect.Effect<Array<Order & { lines: OrderLine[] }>, DbError>
+  /** Fetch the menu items referenced by a set of ids (for server-side pricing). */
+  readonly getMenuItemsByIds: (ids: string[]) => Effect.Effect<MenuItem[], DbError>
   readonly insertOrder: (order: NewOrder, lines: NewOrderLine[]) => Effect.Effect<void, DbError>
   readonly updateOrderStatus: (id: string, status: string) => Effect.Effect<void, DbError>
+  /**
+   * Apply a status transition with optimistic concurrency. Bumps `stateVersion`
+   * atomically and rejects a stale `expectedVersion` so two actors can't both
+   * advance the same order. Returns the new version, or fails ConflictError.
+   */
+  readonly transitionOrderStatus: (
+    id: string,
+    targetStatus: string,
+    expectedVersion: number,
+  ) => Effect.Effect<number, NotFoundError | ConflictError | DbError>
   readonly appendLedger: (event: typeof orderLedger.$inferInsert) => Effect.Effect<void, DbError>
   readonly getLedgerHead: (orderId: string) => Effect.Effect<string, DbError>
   readonly setLedgerHead: (orderId: string, hash: string) => Effect.Effect<void, DbError>
@@ -121,12 +135,57 @@ export const databaseLive: Database = {
         .where(sql`${orders.status} IN ('confirmed','preparing','ready')`)
         .orderBy(asc(orders.dueAt)),
     ),
+  listOpenOrdersWithLines: () =>
+    tryDb(async db => {
+      const open = await db
+        .select()
+        .from(orders)
+        .where(sql`${orders.status} IN ('confirmed','preparing','ready')`)
+        .orderBy(asc(orders.dueAt))
+      if (open.length === 0) return []
+      const ids = open.map(o => o.id)
+      const lines = await db
+        .select()
+        .from(orderLines)
+        .where(inArray(orderLines.orderId, ids))
+        .orderBy(asc(orderLines.sortOrder))
+      const byOrder = new Map<string, OrderLine[]>()
+      for (const l of lines) {
+        const arr = byOrder.get(l.orderId) ?? []
+        arr.push(l)
+        byOrder.set(l.orderId, arr)
+      }
+      return open.map(o => ({ ...o, lines: byOrder.get(o.id) ?? [] }))
+    }),
+  getMenuItemsByIds: ids =>
+    tryDb(db => {
+      if (ids.length === 0) return Promise.resolve([])
+      return db.select().from(menuItems).where(inArray(menuItems.id, ids))
+    }),
   insertOrder: (order, lines) =>
     tryDb(async db => {
       await db.insert(orders).values(order)
       if (lines.length > 0) await db.insert(orderLines).values(lines)
     }),
   updateOrderStatus: (id, status) => tryDb(db => db.update(orders).set({ status }).where(eq(orders.id, id))),
+  transitionOrderStatus: (id, targetStatus, expectedVersion) =>
+    tryDb(async db => {
+      // Atomic compare-and-swap on stateVersion: only succeeds if the row still has
+      // the version the client last saw. Bumps it by one so the next actor must
+      // re-read. Returns the new version.
+      const updated = await db
+        .update(orders)
+        .set({ status: targetStatus, stateVersion: sql`${orders.stateVersion} + 1` })
+        .where(and(eq(orders.id, id), eq(orders.stateVersion, expectedVersion)))
+        .returning({ stateVersion: orders.stateVersion })
+      if (updated.length === 0) {
+        // Distinguish not-found from stale-version for a precise error.
+        const [row] = await db.select().from(orders).where(eq(orders.id, id)).limit(1)
+        if (!row) throw new NotFoundError({ entity: 'Order', id })
+        throw new ConflictError({ message: `stale version: expected ${expectedVersion}, found ${row.stateVersion}` })
+      }
+      return updated[0]!.stateVersion
+    }),
   appendLedger: event => tryDb(db => db.insert(orderLedger).values(event)),
   getLedgerHead: orderId =>
     tryDb(async db => {
