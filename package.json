@@ -1,0 +1,27 @@
+{
+  "name": "@fulala/platform-analog",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fulala unified restaurant platform — Analog + NestJS + Effect.ts + XState",
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "dev:api": "turbo run dev --filter=@fulala/api",
+    "dev:web": "turbo run dev --filter=@fulala/web",
+    "build": "turbo run build",
+    "check": "turbo run check",
+    "test": "turbo run test",
+    "lint": "turbo run lint",
+    "db:generate": "turbo run db:generate --filter=@fulala/api",
+    "db:migrate": "turbo run db:migrate --filter=@fulala/api",
+    "db:seed": "turbo run db:seed --filter=@fulala/api"
+  },
+  "devDependencies": {
+    "turbo": "^2.5.0",
+    "oxlint": "^1.71.0",
+    "husky": "^9.1.7"
+  }
+}

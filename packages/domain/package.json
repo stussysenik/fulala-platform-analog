@@ -1,0 +1,29 @@
+{
+  "name": "@fulala/domain",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Pure TypeScript domain core — Cents, pricing/VAT, XState machines, hash-chained ledger. Zero framework deps.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "effect": "^3.12.0",
+    "xstate": "^5.19.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0",
+    "vitest": "^2.1.0"
+  }
+}

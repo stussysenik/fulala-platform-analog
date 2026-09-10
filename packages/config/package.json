@@ -1,0 +1,11 @@
+{
+  "name": "@fulala/config",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Shared strict tsconfig + tooling configs for the Fulala monorepo",
+  "files": ["tsconfig.base.json", "uno.config.ts"],
+  "devDependencies": {
+    "oxlint": "^1.71.0",
+    "unocss": "^0.65.0"
+  }
+}
