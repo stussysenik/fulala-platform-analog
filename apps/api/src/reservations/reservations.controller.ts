@@ -8,10 +8,9 @@
  * is mapped by the global exception filter.
  */
 
-import { Controller, Get, Post, Body, Param, NotFoundException } from '@nestjs/common'
+import { Controller, Get, Post, Body, Param } from '@nestjs/common'
 import { ReservationsService } from './reservations.service.js'
 import { RequireRole } from '../auth/session.guard.js'
-import type { Reservation } from '../db/schema.js'
 import type { NewReservationInput } from '../db/database.js'
 
 @Controller('reservations')

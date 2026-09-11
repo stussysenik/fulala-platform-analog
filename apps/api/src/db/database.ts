@@ -8,7 +8,7 @@
  */
 
 import { Context, Effect, Layer } from 'effect'
-import { eq, and, asc, desc, sql, inArray, type SQL } from 'drizzle-orm'
+import { eq, and, asc, desc, sql, inArray } from 'drizzle-orm'
 import { getDb, type DB } from './client.js'
 import { DbError, NotFoundError, ConflictError } from './errors.js'
 import {
@@ -42,7 +42,6 @@ import {
   type NewOrderLine,
   type NewUser,
   type NewSession,
-  type NewReservation,
 } from './schema.js'
 
 export interface Database {

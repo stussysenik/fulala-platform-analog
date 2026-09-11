@@ -16,7 +16,6 @@ import {
   type NewQrCodeInput,
   type NewTableSessionInput,
 } from '../db/database.js'
-import { DbError, NotFoundError } from '../db/errors.js'
 import type { FloorPlan, DiningTable, QrCode, TableSession } from '../db/schema.js'
 
 @Injectable()

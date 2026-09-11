@@ -2,7 +2,6 @@ import { CanActivate, ExecutionContext, Injectable, UnauthorizedException, SetMe
 import { Reflector } from '@nestjs/core'
 import { AuthService } from './auth.service.js'
 import type { SafeUser } from './auth.types.js'
-import type { Role } from '@fulala/domain'
 import { can, MIN_ROLE_FOR } from '@fulala/domain'
 
 export const REQUEST_USER = 'user'

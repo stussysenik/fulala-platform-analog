@@ -5,7 +5,7 @@
  * domain's MIN_ROLE_FOR policy.
  */
 
-import { Controller, Post, Body, Param, NotFoundException } from '@nestjs/common'
+import { Controller, Post, Body, Param } from '@nestjs/common'
 import { MenuService } from './menu.service.js'
 import { RequireRole } from '../auth/session.guard.js'
 import type { Category, MenuItem } from '../db/schema.js'

@@ -7,11 +7,9 @@
  * MIN_ROLE_FOR policy. NotFoundException is mapped by the global exception filter.
  */
 
-import { Controller, Get, Post, Body, Param, NotFoundException } from '@nestjs/common'
+import { Controller, Get, Post, Body, Param } from '@nestjs/common'
 import { TablesService } from './tables.service.js'
-import { RequireRole, type AuthRequest } from '../auth/session.guard.js'
-import type { Request } from 'express'
-import type { SafeUser } from '../auth/auth.types.js'
+import { RequireRole } from '../auth/session.guard.js'
 import type { NewDiningTableInput } from '../db/database.js'
 
 @Controller('tables')

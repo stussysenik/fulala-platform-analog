@@ -9,7 +9,7 @@
 
 import { Injectable, inject } from '@angular/core'
 import { HttpClient } from '@angular/common/http'
-import { Observable, firstValueFrom, timer, switchMap, shareReplay, takeWhile } from 'rxjs'
+import { Observable, timer, switchMap, shareReplay, takeWhile } from 'rxjs'
 import type { OrderView } from '../models/ordering.model'
 
 /** A create DTO — identity + quantity only, no money (server-authoritative). */

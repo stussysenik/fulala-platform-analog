@@ -6,7 +6,7 @@
  * Money here is entirely from the server (OrderView); the client only displays it.
  */
 
-import { Component, inject, input, signal, computed, DestroyRef } from '@angular/core'
+import { Component, inject, input, signal, DestroyRef } from '@angular/core'
 import type { OnInit } from '@angular/core'
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { OrderService } from '../services/order.service'

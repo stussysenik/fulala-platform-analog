@@ -7,7 +7,7 @@
 import { Injectable, Inject, Logger } from '@nestjs/common'
 import { Effect } from 'effect'
 import { Database, DATA_TOKEN } from '../db/database.js'
-import { DbError, NotFoundError } from '../db/errors.js'
+import { DbError } from '../db/errors.js'
 import type { Reservation } from '../db/schema.js'
 
 @Injectable()

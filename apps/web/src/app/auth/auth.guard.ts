@@ -1,5 +1,5 @@
 import { inject } from '@angular/core'
-import { type CanMatchFn, Router, type UrlTree } from '@angular/router'
+import { type CanMatchFn, Router } from '@angular/router'
 import { AuthService } from './auth.service'
 
 /**
