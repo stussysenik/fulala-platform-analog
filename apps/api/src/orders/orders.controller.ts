@@ -90,6 +90,18 @@ export class OrdersController {
     return this.orders.getOrder(id)
   }
 
+  /**
+   * Public order tracking — a guest reads their order by id. The id is an
+   * unguessable UUID (the public QR-ordering model), so read-by-id needs no
+   * further credential. Returns the same OrderView the staff path returns —
+   * money is authoritative, never client-supplied.
+   */
+  @Get(':id/public')
+  @Public()
+  track(@Param('id') id: string) {
+    return this.orders.getOrder(id)
+  }
+
   /** The lifecycle moves this actor may make from the order's current status. */
   @Get(':id/transitions')
   @RequireRole('order:advance')

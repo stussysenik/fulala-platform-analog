@@ -1,6 +1,8 @@
 import { Component, inject } from '@angular/core'
 import { RouterLink } from '@angular/router'
 import { AuthService } from '../auth/auth.service'
+import { CartService } from '../features/ordering/services/cart.service'
+import { formatCents } from '../shared/money.util'
 
 /**
  * Global nav — adapts to the session. Guests see Menu + Sign in; staff see the
@@ -18,6 +20,11 @@ import { AuthService } from '../auth/auth.service'
 
         <div class="flex items-center gap-4">
           <a routerLink="/menu" class="hover:text-brand">Menu</a>
+          @if (cart.itemCount() > 0) {
+            <a routerLink="/cart" class="rounded-full bg-brand/10 px-3 py-1 text-sm font-medium text-brand hover:bg-brand/20">
+              Cart ({{ cart.itemCount() }}) · {{ formatCents(cart.displayTotal()) }}
+            </a>
+          }
 
           @if (auth.session(); as user) {
             @if (user) {
@@ -39,4 +46,5 @@ import { AuthService } from '../auth/auth.service'
 })
 export class NavComponent {
   protected auth = inject(AuthService)
+  protected cart = inject(CartService)
 }
