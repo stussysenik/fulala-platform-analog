@@ -1,11 +1,13 @@
 import { Component } from '@angular/core'
 import { defineRouteMeta } from '@analogjs/router'
+import { TablesBoardComponent } from '../features/command-center/components/tables-board.component'
 
 export const routeMeta = defineRouteMeta({})
 
 @Component({
-  selector: 'app-tables',
+  selector: 'app-tables-page',
   standalone: true,
-  template: `<section class="py-10"><h1 class="text-3xl font-bold">Tables &amp; QR</h1><p class="mt-2 text-ink/60">Floor plan — Phase 7.</p></section>`,
+  imports: [TablesBoardComponent],
+  template: `<section class="py-6"><app-tables-board /></section>`,
 })
 export default class TablesPage {}

@@ -1,11 +1,13 @@
 import { Component } from '@angular/core'
 import { defineRouteMeta } from '@analogjs/router'
+import { KitchenBoardComponent } from '../features/command-center/components/kitchen-board.component'
 
 export const routeMeta = defineRouteMeta({})
 
 @Component({
-  selector: 'app-kitchen',
+  selector: 'app-kitchen-page',
   standalone: true,
-  template: `<section class="py-10"><h1 class="text-3xl font-bold">Kitchen display</h1><p class="mt-2 text-ink/60">KDS — Phase 7.</p></section>`,
+  imports: [KitchenBoardComponent],
+  template: `<section class="py-6"><app-kitchen-board /></section>`,
 })
 export default class KitchenPage {}

@@ -19,6 +19,10 @@ import {
   type Payment,
   type User,
   type Session,
+  type FloorPlan,
+  type DiningTable,
+  type QrCode,
+  type TableSession,
   categories,
   menuItems,
   orders,
@@ -28,6 +32,10 @@ import {
   ledgerHead,
   users,
   sessions,
+  floorPlans,
+  diningTables,
+  qrCodes,
+  tableSessions,
   type NewOrder,
   type NewOrderLine,
   type NewUser,
@@ -68,6 +76,36 @@ export interface Database {
   readonly getSessionByToken: (token: string) => Effect.Effect<Session | undefined, DbError>
   readonly deleteSession: (token: string) => Effect.Effect<void, DbError>
   readonly purgeExpiredSessions: () => Effect.Effect<void, DbError>
+  // ── Floor + Tables + QR ─────────────────────────────────────────────────────
+  readonly listFloorPlans: () => Effect.Effect<FloorPlan[], DbError>
+  readonly listDiningTables: () => Effect.Effect<DiningTable[], DbError>
+  readonly getDiningTable: (id: string) => Effect.Effect<DiningTable, NotFoundError | DbError>
+  readonly createDiningTable: (input: NewDiningTableInput) => Effect.Effect<DiningTable, NotFoundError | DbError>
+  readonly updateDiningTable: (id: string, patch: Partial<DiningTable>) => Effect.Effect<DiningTable, NotFoundError | DbError>
+  readonly listQrCodes: (tableId: string) => Effect.Effect<QrCode[], DbError>
+  readonly createQrCode: (input: NewQrCodeInput) => Effect.Effect<QrCode, NotFoundError | DbError>
+  readonly listTableSessions: (tableId: string) => Effect.Effect<TableSession[], DbError>
+  readonly createTableSession: (input: NewTableSessionInput) => Effect.Effect<TableSession, NotFoundError | DbError>
+}
+
+/** Input to create a dining table — id/timestamps are server-assigned. */
+export interface NewDiningTableInput {
+  floorId: string | null
+  label: string
+  seats: number
+  posX: number | null
+  posY: number | null
+  storeId?: string | null
+}
+
+/** Input to create a QR code — the token/url are generated server-side. */
+export interface NewQrCodeInput {
+  tableId: string | null
+}
+
+/** Input to open a table session — id/timestamps are server-assigned. */
+export interface NewTableSessionInput {
+  tableId: string
 }
 
 export const Database = Context.Tag('Database')<Database, Database>()
@@ -97,8 +135,11 @@ function tryFind<T extends { id?: string }>(
     catch: cause =>
       new DbError({ message: cause instanceof Error ? cause.message : String(cause), cause }),
   }).pipe(
-    Effect.flatMap(row => (row ? Effect.succeed(row) : Effect.fail(new NotFoundError({ entity, id })))),
-  )
+    // Narrow T | undefined → T, failing NotFoundError when the row is absent. The
+    // pipeable flatMap doesn't strip the undefined from the inferred success type,
+    // so we cast to the declared return type (the runtime narrowing is correct).
+    Effect.flatMap(row => (row ? Effect.succeed<T>(row) : Effect.fail(new NotFoundError({ entity, id })))),
+  ) as Effect.Effect<T, NotFoundError | DbError>
 }
 
 export const databaseLive: Database = {
@@ -219,6 +260,103 @@ export const databaseLive: Database = {
     }),
   deleteSession: token => tryDb(db => db.delete(sessions).where(eq(sessions.token, token))),
   purgeExpiredSessions: () => tryDb(db => db.delete(sessions).where(sql`${sessions.expiresAt} < ${Date.now()}`)),
+  // ── Floor + Tables + QR ─────────────────────────────────────────────────────
+  listFloorPlans: () =>
+    tryDb(db =>
+      db.select().from(floorPlans).where(eq(floorPlans.isActive, true)).orderBy(asc(floorPlans.sortOrder)),
+    ),
+  listDiningTables: () =>
+    tryDb(db =>
+      db
+        .select()
+        .from(diningTables)
+        .where(eq(diningTables.isActive, true))
+        .orderBy(asc(diningTables.sortOrder)),
+    ),
+  getDiningTable: id =>
+    tryFind(async db => {
+      const [row] = await db.select().from(diningTables).where(eq(diningTables.id, id)).limit(1)
+      return row
+    }, 'DiningTable', id),
+  createDiningTable: input =>
+    tryDb(async db => {
+      const now = Date.now()
+      const id = crypto.randomUUID()
+      await db.insert(diningTables).values({
+        id,
+        floorId: input.floorId,
+        label: input.label,
+        seats: input.seats,
+        status: 'free',
+        posX: input.posX,
+        posY: input.posY,
+        sortOrder: 0,
+        isActive: true,
+        storeId: input.storeId ?? null,
+        createdAt: now,
+      })
+      const [row] = await db.select().from(diningTables).where(eq(diningTables.id, id)).limit(1)
+      return row!
+    }),
+  updateDiningTable: (id, patch) =>
+    tryFind(async db => {
+      await db
+        .update(diningTables)
+        .set({ ...patch })
+        .where(eq(diningTables.id, id))
+      const [row] = await db.select().from(diningTables).where(eq(diningTables.id, id)).limit(1)
+      return row
+    }, 'DiningTable', id),
+  listQrCodes: tableId =>
+    tryDb(db =>
+      db
+        .select()
+        .from(qrCodes)
+        .where(eq(qrCodes.tableId, tableId))
+        .orderBy(desc(qrCodes.createdAt)),
+    ),
+  createQrCode: input =>
+    tryDb(async db => {
+      const now = Date.now()
+      const id = crypto.randomUUID()
+      const token = crypto.randomUUID()
+      await db.insert(qrCodes).values({
+        id,
+        tableId: input.tableId,
+        token,
+        url: `/menu?table=${input.tableId ?? ''}&session=${token}`,
+        isActive: true,
+        createdAt: now,
+        rotatedAt: null,
+      })
+      const [row] = await db.select().from(qrCodes).where(eq(qrCodes.id, id)).limit(1)
+      return row!
+    }),
+  listTableSessions: tableId =>
+    tryDb(db =>
+      db
+        .select()
+        .from(tableSessions)
+        .where(eq(tableSessions.tableId, tableId))
+        .orderBy(desc(tableSessions.openedAt)),
+    ),
+  createTableSession: input =>
+    tryDb(async db => {
+      const now = Date.now()
+      const id = crypto.randomUUID()
+      const token = crypto.randomUUID()
+      await db.insert(tableSessions).values({
+        id,
+        tableId: input.tableId,
+        token,
+        status: 'open',
+        dayKey: new Date(now).toISOString().slice(0, 10),
+        openedAt: now,
+        closedAt: null,
+      })
+      const [row] = await db.select().from(tableSessions).where(eq(tableSessions.id, id)).limit(1)
+      return row!
+    }),
 }
 
 export const DatabaseLive: Layer.Layer<Database> = Layer.succeed(Database, databaseLive)
