@@ -9,6 +9,7 @@ import { MenuModule } from './menu/menu.module.js'
 import { AuthModule } from './auth/auth.module.js'
 import { OrdersModule } from './orders/orders.module.js'
 import { TablesModule } from './tables/tables.module.js'
+import { ReservationsModule } from './reservations/reservations.module.js'
 import { DatabaseModule } from './db/database.module.js'
 import { SessionGuard } from './auth/session.guard.js'
 
@@ -23,6 +24,7 @@ import { SessionGuard } from './auth/session.guard.js'
     AuthModule,
     OrdersModule,
     TablesModule,
+    ReservationsModule,
   ],
   controllers: [AppController, HealthController],
   providers: [

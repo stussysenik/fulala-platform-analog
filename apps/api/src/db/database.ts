@@ -14,6 +14,7 @@ import { DbError, NotFoundError, ConflictError } from './errors.js'
 import {
   type Category,
   type MenuItem,
+  type Reservation,
   type Order,
   type OrderLine,
   type Payment,
@@ -36,10 +37,12 @@ import {
   diningTables,
   qrCodes,
   tableSessions,
+  reservations,
   type NewOrder,
   type NewOrderLine,
   type NewUser,
   type NewSession,
+  type NewReservation,
 } from './schema.js'
 
 export interface Database {
@@ -53,6 +56,11 @@ export interface Database {
   readonly listOpenOrdersWithLines: () => Effect.Effect<Array<Order & { lines: OrderLine[] }>, DbError>
   /** Fetch the menu items referenced by a set of ids (for server-side pricing). */
   readonly getMenuItemsByIds: (ids: string[]) => Effect.Effect<MenuItem[], DbError>
+  // ── Menu CMS ────────────────────────────────────────────────────────────────
+  readonly createCategory: (input: NewCategoryInput) => Effect.Effect<Category, DbError>
+  readonly updateCategory: (id: string, patch: Partial<Category>) => Effect.Effect<Category, NotFoundError | DbError>
+  readonly createItem: (input: NewMenuItemInput) => Effect.Effect<MenuItem, DbError>
+  readonly updateItem: (id: string, patch: Partial<MenuItem>) => Effect.Effect<MenuItem, NotFoundError | DbError>
   readonly insertOrder: (order: NewOrder, lines: NewOrderLine[]) => Effect.Effect<void, DbError>
   readonly updateOrderStatus: (id: string, status: string) => Effect.Effect<void, DbError>
   /**
@@ -86,6 +94,11 @@ export interface Database {
   readonly createQrCode: (input: NewQrCodeInput) => Effect.Effect<QrCode, NotFoundError | DbError>
   readonly listTableSessions: (tableId: string) => Effect.Effect<TableSession[], DbError>
   readonly createTableSession: (input: NewTableSessionInput) => Effect.Effect<TableSession, NotFoundError | DbError>
+  // ── Reservations ─────────────────────────────────────────────────────────────
+  readonly listReservations: () => Effect.Effect<Reservation[], DbError>
+  readonly getReservation: (id: string) => Effect.Effect<Reservation, NotFoundError | DbError>
+  readonly createReservation: (input: NewReservationInput) => Effect.Effect<Reservation, DbError>
+  readonly updateReservation: (id: string, patch: Partial<Reservation>) => Effect.Effect<Reservation, NotFoundError | DbError>
 }
 
 /** Input to create a dining table — id/timestamps are server-assigned. */
@@ -106,6 +119,39 @@ export interface NewQrCodeInput {
 /** Input to open a table session — id/timestamps are server-assigned. */
 export interface NewTableSessionInput {
   tableId: string
+}
+
+/** Input to create a category — id/timestamps are server-assigned. */
+export interface NewCategoryInput {
+  name: string
+  displayName: string
+  displayNameLocal?: string
+  subtitle?: string
+  sortOrder: number
+}
+
+/** Input to create a menu item — id/timestamps/store are server-assigned. */
+export interface NewMenuItemInput {
+  name: string
+  description?: string
+  price: number
+  categoryId: string
+  dietaryTags?: string[]
+  optionGroups?: unknown
+  department?: string
+}
+
+/** Input to create a reservation — id/timestamps are server-assigned. */
+export interface NewReservationInput {
+  guestName: string
+  phone: string
+  email?: string
+  partySize: number
+  date: string
+  timeSlot: string
+  endTime?: string
+  specialRequests?: string
+  storeId?: string
 }
 
 export const Database = Context.Tag('Database')<Database, Database>()
@@ -203,6 +249,58 @@ export const databaseLive: Database = {
       if (ids.length === 0) return Promise.resolve([])
       return db.select().from(menuItems).where(inArray(menuItems.id, ids))
     }),
+  // ── Menu CMS ────────────────────────────────────────────────────────────────
+  createCategory: input =>
+    tryDb(async db => {
+      const id = crypto.randomUUID()
+      await db.insert(categories).values({
+        id,
+        name: input.name,
+        displayName: input.displayName,
+        displayNameLocal: input.displayNameLocal ?? null,
+        subtitle: input.subtitle ?? null,
+        sortOrder: input.sortOrder,
+        isActive: true,
+        storeId: null,
+      })
+      const [row] = await db.select().from(categories).where(eq(categories.id, id)).limit(1)
+      return row!
+    }),
+  updateCategory: (id, patch) =>
+    tryFind(async db => {
+      await db.update(categories).set({ ...patch }).where(eq(categories.id, id))
+      const [row] = await db.select().from(categories).where(eq(categories.id, id)).limit(1)
+      return row
+    }, 'Category', id),
+  createItem: input =>
+    tryDb(async db => {
+      const now = Date.now()
+      const id = crypto.randomUUID()
+      await db.insert(menuItems).values({
+        id,
+        name: input.name,
+        description: input.description ?? null,
+        price: input.price,
+        categoryId: input.categoryId,
+        isAvailable: true,
+        archivedAt: null,
+        sortOrder: 0,
+        dietaryTags: input.dietaryTags ?? null,
+        optionGroups: (input.optionGroups as object | undefined) ?? null,
+        department: input.department ?? 'kitchen',
+        storeId: null,
+        createdAt: now,
+        updatedAt: now,
+      })
+      const [row] = await db.select().from(menuItems).where(eq(menuItems.id, id)).limit(1)
+      return row!
+    }),
+  updateItem: (id, patch) =>
+    tryFind(async db => {
+      await db.update(menuItems).set({ ...patch, updatedAt: Date.now() }).where(eq(menuItems.id, id))
+      const [row] = await db.select().from(menuItems).where(eq(menuItems.id, id)).limit(1)
+      return row
+    }, 'MenuItem', id),
   insertOrder: (order, lines) =>
     tryDb(async db => {
       await db.insert(orders).values(order)
@@ -357,6 +455,47 @@ export const databaseLive: Database = {
       const [row] = await db.select().from(tableSessions).where(eq(tableSessions.id, id)).limit(1)
       return row!
     }),
+  listReservations: () =>
+    tryDb(db => db.select().from(reservations).orderBy(desc(reservations.date), desc(reservations.createdAt))),
+  getReservation: id =>
+    tryFind(async db => {
+      const [row] = await db.select().from(reservations).where(eq(reservations.id, id)).limit(1)
+      return row
+    }, 'Reservation', id),
+  createReservation: input =>
+    tryDb(async db => {
+      const now = Date.now()
+      const id = crypto.randomUUID()
+      await db.insert(reservations).values({
+        id,
+        reservationType: 'table',
+        guestName: input.guestName,
+        phone: input.phone,
+        email: input.email ?? null,
+        partySize: input.partySize,
+        date: input.date,
+        timeSlot: input.timeSlot,
+        endTime: input.endTime ?? null,
+        eventType: null,
+        specialRequests: input.specialRequests ?? null,
+        status: 'pending',
+        tableId: null,
+        storeId: input.storeId ?? null,
+        createdAt: now,
+        updatedAt: now,
+      })
+      const [row] = await db.select().from(reservations).where(eq(reservations.id, id)).limit(1)
+      return row!
+    }),
+  updateReservation: (id, patch) =>
+    tryFind(async db => {
+      await db
+        .update(reservations)
+        .set({ ...patch, updatedAt: Date.now() })
+        .where(eq(reservations.id, id))
+      const [row] = await db.select().from(reservations).where(eq(reservations.id, id)).limit(1)
+      return row
+    }, 'Reservation', id),
 }
 
 export const DatabaseLive: Layer.Layer<Database> = Layer.succeed(Database, databaseLive)
